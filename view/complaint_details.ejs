@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ระบบร้องเรียน</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>รายละเอียดคำร้องเรียน</h1>
+    <div class="box">
+    <p><strong>รหัส:</strong> <%= complaint.id %></p>
+    <p><strong>ประเภท:</strong> <%= complaint.type %></p>
+    <p><strong>รายละเอียด:</strong> <%= complaint.detail %></p>
+    <p><strong>สถานะ:</strong> <%= complaint.status %></p>
+    </div>
+
+    <h2>การดำเนินการของร้าน</h2>
+
+    <div class="box">
+    <a href="/complaints/<%= complaint.id %>/respond" class="btn btn-primary">
+        ตอบกลับคำร้องเรียน
+    </a>
+    </div>
+
+    <h2>คำตอบจากร้าน</h2>
+
+    <div class="box">
+    <% if (responses.length === 0) { %>
+        <p>ยังไม่มีคำตอบจากร้าน</p>
+    <% } else { %>
+        <% responses.forEach(r => { %>
+        <p><%= r.message %></p>
+        <% }) %>
+    <% } %>
+    </div>
+
+    <div class="nav">
+    <a href="/complaints">กลับหน้ารายการ</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ระบบร้องเรียน</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>ตอบกลับคำร้องเรียน</h1>
+
+    <form method="POST" action="/complaints/<%= id %>/respond">
+    <textarea name="message" rows="4" required></textarea><br><br>
+
+    <button type="submit" class="btn btn-primary">
+        ส่งคำตอบ
+    </button>
+    </form>
+
+    <br>
+    <a href="/complaints/<%= id %>" class="btn btn-secondary">กลับ</a>
+
+</body>
+</html>

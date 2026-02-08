@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ระบบร้องเรียน</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <h1>ร้านอาหาร</h1>
+
+    <table>
+    <tr>
+        <th>ชื่อร้าน</th>
+        <th>จำนวนคำร้องเรียน</th>
+        <th>รายละเอียด</th>
+    </tr>
+
+    <% stalls.forEach(s => { %>
+        <tr>
+        <td><%= s.name %></td>
+        <td><%= s.complaintCount %></td>
+        <td class="center">
+            <a href="/stalls/<%= s.id %>/complaints" class="btn btn-primary">
+            ดูคำร้องเรียน
+            </a>
+        </td>
+        </tr>
+    <% }) %>
+    </table>
+
+    <div class="nav">
+    <a href="/complaints" class="btn btn-secondary">กลับ</a>
+    </div>
+</body>
+</html>

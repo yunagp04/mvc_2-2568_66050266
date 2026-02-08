@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ระบบร้องเรียน</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>รายการคำร้องเรียน</h1>
+    <table>
+    <tr>
+        <th>ID</th>
+        <th>ร้าน</th>
+        <th>ประเภท</th>
+        <th>วันที่</th>
+        <th>สถานะ</th>
+        <th>รายละเอียด</th>
+    </tr>
+
+    <% complaints.forEach(c => { %>
+        <tr>
+        <td><%= c.id %></td>
+        <td><%= c.stallName %></td>
+        <td><%= c.type %></td>
+        <td><%= c.date %></td>
+        <td>
+            <span class="<%= c.status === 'ดำเนินการแล้ว' ? 'status-done' : 'status-wait' %>">
+            <%= c.status %>
+            </span>
+        </td>
+        <td>
+            <a href="/complaints/<%= c.id %>" class="btn btn-primary">ดู</a>
+        </td>
+        </tr>
+    <% }) %>
+    </table>
+
+    <div class="nav">
+    <a href="/stalls" class="btn btn-secondary">ร้านอาหาร</a>
+    </div>
+</body>
+</html>
